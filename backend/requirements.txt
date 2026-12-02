@@ -3,3 +3,4 @@ flask-cors
 scikit-learn
 python-docx
 pdfminer.six
+gunicorn
