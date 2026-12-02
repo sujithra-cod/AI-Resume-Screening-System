@@ -4,3 +4,4 @@ scikit-learn
 python-docx
 pdfminer.six
 gunicorn
+pypdf
