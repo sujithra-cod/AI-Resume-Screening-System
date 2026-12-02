@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ATS Report</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🤖 AI Resume</h2>
+
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="analyzer.html">📄 Resume Analyzer</a>
+<a href="jobrole.html">💼 Job Role Predictor</a>
+<a href="builder.html">📑 Resume Builder</a>
+<a href="history.html">📂 Resume History</a>
+<a href="report.html" class="active">📊 ATS Report</a>
+<a href="profile.html">👤 Profile</a>
+<a href="about.html">ℹ About</a>
+
+<hr>
+
+<a href="#" onclick="logout()">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="container">
+
+<header>
+
+<h1>📊 ATS Resume Report</h1>
+
+<p>Your latest resume analysis report.</p>
+
+</header>
+
+<div class="dashboard-cards">
+
+<div class="card" style="text-align:center;">
+
+<h2>ATS Score</h2>
+
+
+
+<div class="score-circle">
+
+<svg width="220" height="220">
+
+<circle
+cx="110"
+cy="110"
+r="90"
+stroke="#ddd"
+stroke-width="12"
+fill="none"/>
+
+<circle
+id="progressCircle"
+cx="110"
+cy="110"
+r="90"
+stroke="#00d9ff"
+stroke-width="12"
+fill="none"
+stroke-linecap="round"
+stroke-dasharray="565"
+stroke-dashoffset="565"/>
+
+</svg>
+
+<div id="scoreText">0%</div>
+
+</div>
+
+<div class="card">
+
+<h2>Analysis Result</h2>
+
+<div id="result">
+
+loading report...
+
+</div>
+
+</div>
+<div class="card" style="text-align:center;">
+
+<h2>Navigation</h2>
+
+<button onclick="window.location.href='history.html'">
+📂 Resume History
+</button>
+
+<button onclick="goDashboard()">
+🏠 Dashboard
+</button>
+
+</div>
+<footer>
+
+© 2026 AI Resume Screening System
+
+</footer>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+async function loadReport() {
+
+    const reportId = localStorage.getItem("reportId");
+
+    if (!reportId) {
+
+        document.getElementById("result").innerHTML =
+            "<p>❌ No report selected. Please open a report from Resume History.</p>";
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `http://127.0.0.1:5000/report/${reportId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Report not found");
+        }
+
+        const data = await response.json();
+
+        console.log("REPORT DATA:", data);
+
+        // -----------------------------
+        // ATS SCORE
+        // -----------------------------
+
+        const score =
+            Math.max(
+                0,
+                Math.min(
+                    100,
+                    Number(data.score) || 0
+                )
+            );
+
+        document.getElementById("scoreText").innerText =
+            score.toFixed(2) + "%";
+
+
+        // -----------------------------
+        // MATCHED SKILLS
+        // -----------------------------
+
+        let matchedSkills = [];
+
+        if (Array.isArray(data.matched_skills)) {
+
+            matchedSkills = data.matched_skills;
+
+        } else if (typeof data.matched_skills === "string") {
+
+            matchedSkills =
+                data.matched_skills
+                    .split(",")
+                    .map(skill => skill.trim())
+                    .filter(skill => skill !== "");
+
+        }
+
+
+        // -----------------------------
+        // MISSING SKILLS
+        // -----------------------------
+
+        let missingSkills = [];
+
+        if (Array.isArray(data.missing_skills)) {
+
+            missingSkills = data.missing_skills;
+
+        } else if (typeof data.missing_skills === "string") {
+
+            missingSkills =
+                data.missing_skills
+                    .split(",")
+                    .map(skill => skill.trim())
+                    .filter(skill => skill !== "");
+
+        }
+
+
+        // -----------------------------
+        // COMPLETE REPORT
+        // -----------------------------
+
+        document.getElementById("result").innerHTML = `
+
+            <p>
+                <b>📄 Resume:</b>
+                ${data.filename || "Unknown"}
+            </p>
+
+            <hr>
+
+            <p>
+                <b>✅ Matched Skills:</b>
+            </p>
+
+            <p>
+                ${
+                    matchedSkills.length
+                    ? matchedSkills.join(", ")
+                    : "None"
+                }
+            </p>
+
+            <hr>
+
+            <p>
+                <b>❌ Missing Skills:</b>
+            </p>
+
+            <p>
+                ${
+                    missingSkills.length
+                    ? missingSkills.join(", ")
+                    : "None"
+                }
+            </p>
+
+            <hr>
+
+            <p>
+                <b>⭐ Recommendation:</b>
+            </p>
+
+            <p>
+                ${data.recommendation || "No recommendation available."}
+            </p>
+
+        `;
+
+
+        // -----------------------------
+        // SCORE CIRCLE
+        // -----------------------------
+
+        const total = 565;
+
+        const circle =
+            document.getElementById("progressCircle");
+
+        if (circle) {
+
+            circle.style.strokeDasharray = total;
+
+            circle.style.strokeDashoffset =
+                total - (total * score / 100);
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error("REPORT ERROR:", error);
+
+        document.getElementById("result").innerHTML = `
+
+            <p>❌ Unable to load this report.</p>
+
+            <p>
+                Please return to Resume History and click View again.
+            </p>
+
+        `;
+
+    }
+
+}
+
+loadReport();
+
+</script>

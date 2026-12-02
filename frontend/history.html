@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resume History</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🤖 AI Resume</h2>
+
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="analyzer.html">📄 Resume Analyzer</a>
+<a href="jobrole.html">💼 Job Role Predictor</a>
+<a href="builder.html">📑 Resume Builder</a>
+<a href="history.html" class="active">📂 Resume History</a>
+<a href="report.html">📊 ATS Report</a>
+<a href="profile.html">👤 Profile</a>
+<a href="about.html">ℹ About</a>
+
+<hr>
+
+<a href="#" onclick="logout()">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="container">
+
+<header>
+
+<h1>📂 Resume History</h1>
+
+<p>View all previously analyzed resumes.</p>
+
+</header>
+
+<div class="card">
+
+<table width="100%" style="border-collapse:collapse;">
+
+<thead>
+
+<tr>
+
+<th align="left">Resume</th>
+
+<th align="left">Score</th>
+
+<th align="left">Recommendation</th>
+
+<th align="left">Date</th>
+
+<th align="left">Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="historyTable">
+    </tbody>
+
+</table>
+
+</div>
+
+<div class="card" style="margin-top:30px;text-align:center;">
+
+<button onclick="goAnalyzer()">
+
+➕ Analyze New Resume
+
+</button>
+
+&nbsp;&nbsp;
+
+<button onclick="goDashboard()">
+
+🏠 Dashboard
+
+</button>
+
+</div>
+
+<footer style="margin-top:40px;text-align:center;color:#888;">
+
+© 2026 AI Resume Screening System
+
+</footer>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+// Automatically load resume history
+loadHistory();
+
+</script>
+
+</body>
+
+</html>

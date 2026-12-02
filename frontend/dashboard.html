@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🤖 AI Resume</h2>
+
+<a href="dashboard.html" class="active">🏠 Dashboard</a>
+
+<a href="analyzer.html">📄 Resume Analyzer</a>
+
+<a href="jobrole.html">💼 Job Role Predictor</a>
+
+<a href="builder.html">📑 Resume Builder</a>
+
+<a href="history.html">📂 Resume History</a>
+
+<a href="report.html">📊 ATS Report</a>
+
+<a href="profile.html">👤 Profile</a>
+
+<a href="about.html">ℹ About</a>
+
+<hr>
+
+<a href="#" onclick="logout()">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="container">
+
+<div class="topbar">
+
+
+
+<div class="top-icons">
+
+<span onclick="toggleTheme()">🌙</span>
+
+<div class="profile">
+
+<div class="avatar">
+
+VS
+
+</div>
+
+<div>
+
+<b id="dashboardUsername">
+
+Guest
+
+</b>
+
+<br>
+
+<small>
+
+AI Resume Analyzer
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<header>
+
+<h1>
+
+Welcome Back 👋
+
+</h1>
+
+<p>
+
+Manage your resume analysis from one place.
+
+</p>
+
+</header>
+
+<div class="dashboard-cards">
+
+<div class="card dashboard-card">
+
+<h3>Total Resumes</h3>
+
+<h1 id="resumeCount">
+
+0
+
+</h1>
+
+</div>
+
+<div class="card dashboard-card">
+
+<h3>Average ATS</h3>
+
+<h1 id="averageScore">
+
+0%
+
+</h1>
+
+</div>
+
+<div class="card dashboard-card">
+
+<h3>Best Score</h3>
+
+<h1 id="bestScore">
+
+0%
+
+</h1>
+
+</div>
+
+<div class="card dashboard-card">
+
+<h3>Last Analysis</h3>
+
+<h2 id="lastAnalysis">
+
+--
+
+</h2>
+
+</div>
+
+</div>
+
+<h2 style="margin-top:30px;">
+
+⚡ Quick Actions
+
+</h2>
+
+<div class="dashboard-cards">
+
+<div class="card">
+
+<h3>Analyze Resume</h3>
+
+<p>
+
+Upload a resume and check ATS score.
+
+</p>
+
+<button onclick="goAnalyzer()">
+
+Analyze
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Resume Builder</h3>
+
+<p>
+
+Create a professional ATS resume.
+
+</p>
+
+<button onclick="goBuilder()">
+
+Open Builder
+
+</button>
+
+</div>
+<div class="card">
+
+<h3>Resume History</h3>
+
+<p>
+
+View all analyzed resumes.
+
+</p>
+
+<button onclick="goHistory()">
+
+Open History
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>ATS Report</h3>
+
+<p>
+
+View your latest ATS report.
+
+</p>
+
+<button onclick="goReport()">
+
+View Report
+
+</button>
+
+</div>
+
+</div>
+
+<div class="card" style="margin-top:30px;">
+
+<h2>📊 Recent Activity</h2>
+
+<table>
+
+<tr>
+
+<th>Resume</th>
+
+<th>Score</th>
+
+<th>Status</th>
+
+</tr>
+
+<tr>
+
+<td id="lastResume">
+
+No Resume
+
+</td>
+
+<td id="lastScore">
+
+0%
+
+</td>
+
+<td id="lastStatus">
+
+Pending
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="dashboard-cards">
+
+<div class="card">
+
+<h2>🎯 ATS Tips</h2>
+
+<ul>
+
+<li>✔ Add technical skills</li>
+
+<li>✔ Use job keywords</li>
+
+<li>✔ Keep formatting simple</li>
+
+<li>✔ Mention projects</li>
+
+<li>✔ Add certifications</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>📈 Statistics</h2>
+
+<p>Total Analyses</p>
+
+<h2 id="analysisCount">
+
+0
+
+</h2>
+
+<hr>
+
+<p>Highest Score</p>
+
+<h2 id="highestScore">
+
+0%
+
+</h2>
+
+<hr>
+
+<p>Average Score</p>
+
+<h2 id="overallScore">
+
+0%
+
+</h2>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 AI Resume Screening System
+
+</footer>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+const username = localStorage.getItem("username");
+
+if(username){
+
+document.getElementById("dashboardUsername").innerText=username;
+
+}
+
+</script>
+
+</body>
+
+</html>

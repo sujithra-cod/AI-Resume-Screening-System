@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Job Role Predictor</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🤖 AI Resume</h2>
+
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="analyzer.html">📄 Resume Analyzer</a>
+<a href="builder.html">📑 Resume Builder</a>
+<a href="history.html">📂 Resume History</a>
+<a href="report.html">📊 ATS Report</a>
+<a href="jobrole.html" class="active">💼 Job Role Predictor</a>
+<a href="profile.html">👤 Profile</a>
+<a href="about.html">ℹ About</a>
+
+<hr>
+
+<a href="#" onclick="logout()">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="container">
+
+<header>
+
+<h1>💼 Job Role Predictor</h1>
+
+<p>Upload your resume and discover the best job role.</p>
+
+</header>
+
+<div class="card">
+
+<input type="file" id="jobResume">
+
+<br><br>
+
+<button onclick="predictRole()">
+
+Predict Job Role
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>💼 Recommended Job Roles</h2>
+
+<p>
+Based on the skills detected in your resume, these are the most suitable roles:
+</p>
+
+<div id="roleResults">
+
+<p>No prediction yet.</p>
+
+</div>
+
+</div>
+<script src="script.js"></script>
+
+</body>
+
+</html>

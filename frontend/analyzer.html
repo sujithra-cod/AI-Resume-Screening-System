@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Resume Analyzer</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🤖 AI Resume</h2>
+
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="analyzer.html" class="active">📄 Resume Analyzer</a>
+<a href="jobrole.html">💼 Job Role Predictor</a>
+<a href="builder.html">📑 Resume Builder</a>
+<a href="history.html">📂 Resume History</a>
+<a href="report.html">📊 ATS Report</a>
+<a href="profile.html">👤 Profile</a>
+<a href="about.html">ℹ About</a>
+
+<hr>
+
+<a href="#" onclick="logout()">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="container">
+
+<header>
+
+<h1>📄 AI Resume Analyzer</h1>
+
+<p>
+
+Upload your resume and compare it with the Job Description using AI.
+
+</p>
+
+</header>
+
+<div class="card">
+
+<h2>Upload Resume</h2>
+
+<input
+type="file"
+id="resumeFile"
+accept=".doc,.docx">
+
+<p id="fileName">
+
+No file selected
+
+</p>
+
+<br>
+
+<h2>Job Description</h2>
+
+<textarea
+
+id="jobDescription"
+
+rows="8"
+
+placeholder="Paste the Job Description here...">
+
+</textarea>
+
+<br><br>
+
+<button onclick="matchResume()">
+
+🚀 Analyze Resume
+
+</button>
+
+</div>
+
+<div class="dashboard-cards">
+
+<div class="card" style="text-align:center;">
+
+<h2>ATS Score</h2>
+
+<svg width="220" height="220">
+
+<circle
+cx="110"
+cy="110"
+r="90"
+stroke="#ddd"
+stroke-width="12"
+fill="none"/>
+
+<circle
+id="progressCircle"
+cx="110"
+cy="110"
+r="90"
+stroke="#00d9ff"
+stroke-width="12"
+fill="none"
+stroke-linecap="round"
+stroke-dasharray="565"
+stroke-dashoffset="565"/>
+
+</svg>
+
+<h1 id="scoreText">
+
+0%
+
+</h1>
+
+</div>
+<div class="card">
+
+<h2>Analysis Summary</h2>
+
+<p>
+
+Matched Skills:
+<b id="matchedCount">0</b>
+
+</p>
+
+<p>
+
+Missing Skills:
+<b id="missingCount">0</b>
+
+</p>
+
+<p>
+
+Recommendation:
+
+<b id="recommendationStatus">
+
+Waiting for Analysis...
+
+</b>
+
+</p>
+
+</div>
+
+</div>
+
+<div
+
+id="result"
+
+class="card"
+
+style="margin-top:30px;">
+
+<h2>
+
+AI Analysis Result
+
+</h2>
+
+<p>
+
+Upload your resume and click
+
+<b>Analyze Resume</b>
+
+to view your ATS analysis.
+
+</p>
+
+</div>
+
+<div class="card" style="margin-top:30px;text-align:center;">
+
+<button onclick="matchResume()">
+
+🔄 Analyze Again
+
+</button>
+
+<br><br>
+
+<button onclick="goDashboard()">
+
+🏠 Back to Dashboard
+
+</button>
+
+</div>
+
+<footer style="margin-top:40px;text-align:center;color:#888;">
+
+© 2026 AI Resume Screening System
+
+</footer>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

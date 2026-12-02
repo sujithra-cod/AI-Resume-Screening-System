@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Resume Analyzer</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background">
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+</div>
+
+<div class="container">
+
+<header>
+<h1>🤖 AI Resume Analyzer</h1>
+<p>AI Powered Resume Screening & ATS Matching System</p>
+</header>
+
+<section class="card">
+<h2>📄 Upload Resume</h2>
+<input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+<p id="fileName">No file selected</p>
+</section>
+
+<section class="card">
+<h2>📝 Job Description</h2>
+<textarea id="jobDescription" placeholder="Paste Job Description Here..."></textarea>
+<button onclick="matchResume()">🚀 Analyze Resume</button>
+</section>
+
+<section class="card score-section">
+<h2>🎯 ATS Score</h2>
+
+<div class="score-box">
+<svg width="220" height="220">
+<circle class="bg-circle" cx="110" cy="110" r="90"/>
+<circle id="progressCircle" class="progress-circle" cx="110" cy="110" r="90"/>
+</svg>
+
+<div class="score-text">
+<h1 id="scoreText">0%</h1>
+<p>ATS SCORE</p>
+</div>
+</div>
+
+</section>
+
+<section class="analytics">
+
+<div class="analytics-card">
+<h3>Matched Skills</h3>
+<h1 id="matchedCount">0</h1>
+</div>
+
+<div class="analytics-card">
+<h3>Missing Skills</h3>
+<h1 id="missingCount">0</h1>
+</div>
+
+<div class="analytics-card">
+<h3>Recommendation</h3>
+<h1 id="recommendationStatus">--</h1>
+</div>
+
+</section>
+
+<section class="card">
+<div id="result">Waiting for Analysis...</div>
+</section>
+
+<section class="card verdict">
+<h2>🤖 AI Verdict</h2>
+<h3 id="verdictTitle">Waiting...</h3>
+<p id="verdictText">Upload a resume and analyze it.</p>
+</section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

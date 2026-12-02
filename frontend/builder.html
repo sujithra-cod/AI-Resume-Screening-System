@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resume Builder</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🤖 AI Resume</h2>
+
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="analyzer.html">📄 Resume Analyzer</a>
+<a href="builder.html" class="active">📑 Resume Builder</a>
+<a href="history.html">📂 Resume History</a>
+<a href="report.html">📊 ATS Report</a>
+<a href="profile.html">👤 Profile</a>
+<a href="about.html">ℹ About</a>
+
+<hr>
+
+<a href="#" onclick="logout()">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="container">
+
+<header>
+
+<h1>📑 ATS Resume Builder</h1>
+
+<p>Create your professional resume.</p>
+
+</header>
+
+<div class="card">
+
+<h2>Personal Information</h2>
+
+<input type="text" id="fullName" placeholder="Full Name">
+
+<br><br>
+
+<input type="email" id="email" placeholder="Email">
+
+<br><br>
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<br><br>
+
+<input type="text" id="address" placeholder="Address">
+
+</div>
+
+<div class="card">
+
+<h2>Education</h2>
+
+<input type="text" id="college" placeholder="College Name">
+
+<br><br>
+
+<input type="text" id="degree" placeholder="Degree">
+
+<br><br>
+
+<input type="text" id="cgpa" placeholder="CGPA / Percentage">
+
+</div>
+
+<div class="card">
+
+<h2>Skills</h2>
+
+<textarea
+
+id="skills"
+
+rows="5"
+
+placeholder="Example: Python, Java, HTML, CSS, SQL">
+
+</textarea>
+
+</div>
+<div class="card">
+
+<h2>Experience</h2>
+
+<textarea
+id="experience"
+rows="5"
+placeholder="Enter your internship or work experience">
+</textarea>
+
+</div>
+
+<div class="card">
+
+<h2>Projects</h2>
+
+<textarea
+id="projects"
+rows="5"
+placeholder="Enter your projects">
+</textarea>
+
+</div>
+
+<div class="card">
+
+<h2>Resume Preview</h2>
+
+<div id="resumePreview">
+
+<p>Your generated resume will appear here.</p>
+
+</div>
+
+<br>
+
+<button onclick="generateResume()">
+
+📄 Generate Resume
+
+</button>
+
+&nbsp;
+
+<button onclick="saveResume()">
+
+💾 Save Resume
+
+</button>
+
+&nbsp;
+
+<button onclick="downloadPDF()">
+
+📥 Download Resume
+
+</button>
+
+&nbsp;
+
+<button onclick="goDashboard()">
+
+🏠 Dashboard
+
+</button>
+
+</div>
+
+<footer>
+
+© 2026 AI Resume Screening System
+
+</footer>
+
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🤖 AI Resume</h2>
+
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="analyzer.html">📄 Resume Analyzer</a>
+<a href="jobrole.html">💼 Job Role Predictor</a>
+<a href="builder.html">📑 Resume Builder</a>
+<a href="history.html">📂 Resume History</a>
+<a href="report.html">📊 ATS Report</a>
+<a href="profile.html" class="active">👤 Profile</a>
+<a href="about.html">ℹ About</a>
+
+<hr>
+
+<a href="#" onclick="logout()">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="container">
+
+<header>
+
+<h1>👤 My Profile</h1>
+
+<p>Manage your account details.</p>
+
+</header>
+
+<div class="card">
+
+<label>Full Name</label>
+
+<input type="text" id="profileName">
+
+<br><br>
+
+<label>Email</label>
+
+<input type="email" id="profileEmail">
+
+<br><br>
+
+<label>Username</label>
+
+<input type="text" id="profileUsername" readonly>
+
+</div>
+
+<div class="card">
+
+<h2>Account</h2>
+
+<button onclick="editProfile()">
+
+✏ Save Profile
+
+</button>
+
+&nbsp;&nbsp;
+
+<button onclick="changePassword()">
+
+🔒 Change Password
+
+</button>
+
+&nbsp;&nbsp;
+
+<button onclick="goDashboard()">
+
+🏠 Dashboard
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+document.getElementById("profileUsername").value =
+localStorage.getItem("username") || "";
+
+document.getElementById("profileName").value =
+localStorage.getItem("name") || "";
+
+document.getElementById("profileEmail").value =
+localStorage.getItem("email") || "";
+
+</script>
+
+</body>
+
+</html>
